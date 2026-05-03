@@ -29,6 +29,15 @@ SUPPRESSION_SENT: dict[str, set[str]] = {}
 
 CONV_TURNS: dict[str, list[dict[str, Any]]] = {}
 
+
+@app.get("/")
+async def root():
+    return {
+        "status": "ok",
+        "message": "Vera Challenge Bot is running.",
+        "endpoints": ["/v1/healthz", "/v1/metadata", "/docs"],
+    }
+
 # Optional: wipe on teardown
 @app.post("/v1/teardown")
 async def teardown():
